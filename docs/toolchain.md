@@ -49,7 +49,7 @@ platform's archive. An environment locks the same versions as the modules it cal
 
 | Provider | Constraint | Locked | Note |
 |---|---|---|---|
-| `bpg/proxmox` | `~> 0.114.0` | 0.114.0 | below 1.0, so patch releases only |
+| `bpg/proxmox` | `~> 0.124.0` | 0.124.0 | below 1.0, so patch releases only |
 | `cloudflare/cloudflare` | `~> 5.25` | 5.28.1 | |
 | `hetznercloud/hcloud` | `~> 1.69` | 1.70.0 | |
 | `kreuzwerker/docker` | `~> 4.6` | 4.6.0 | |

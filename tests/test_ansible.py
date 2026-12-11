@@ -227,8 +227,10 @@ class MoleculeConfigTest(unittest.TestCase):
         self.assertFalse(cfg["dependency"].get("enabled", True), "collections come from requirements-test.txt")
         platforms = cfg["platforms"]
         self.assertEqual([p["image"] for p in platforms], ["lab-molecule-debian13", "lab-molecule-ubuntu2404"])
-        stages = re.findall(r"(?m)^FROM \S+@sha256:[0-9a-f]{64} AS (\S+)$", read("images/systemd-host/Dockerfile"))
-        self.assertEqual(stages, ["debian13", "ubuntu2404"])
+        images = re.findall(r"(?m)^FROM (\S+)@sha256:[0-9a-f]{64} AS (\S+)$",
+                            read("images/systemd-host/Dockerfile"))
+        self.assertEqual(images, [("debian:trixie", "debian13"), ("ubuntu:24.04", "ubuntu2404")])
+        stages = [stage for _, stage in images]
         for p, stage in zip(platforms, stages):
             with self.subTest(platform=p["name"]):
                 self.assertTrue(p["name"].startswith(INSTANCE_PREFIX), p["name"])

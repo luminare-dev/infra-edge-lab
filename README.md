@@ -51,7 +51,7 @@ Credentials live in SOPS files and reach a command only through its environment.
 |---|---|---|
 | `local` | `edge-01`, `db-01`, `fx-01` as systemd containers on the local Docker daemon | rebuilt by CI on every pull request |
 | `lab` | Proxmox VE virtual machines behind a tunnel and Access | validated and tested with mocked providers, not applied yet |
-| `demo` | one throw-away cloud server, or a container for the tunnel test | validated and tested with mocked providers, not applied yet |
+| `demo` | one throw-away cloud server, or a container for the tunnel test | the tunnel test passed on 2026-12-31, the cloud server is not applied yet |
 | `showcase` | one protected long-lived cloud server (skeleton) | validated and planned offline, not applied yet |
 
 The environments never touch hosts they did not create, and in the shared DNS zone they may only
@@ -79,8 +79,8 @@ Every other tool and its checksum is in [docs/toolchain.md](docs/toolchain.md).
 ## Limitations
 
 - `lab`, `demo` and `showcase` have only been validated, tested with mocked providers and
-  planned offline; nothing has been applied to Proxmox VE, Hetzner Cloud or R2 yet, and the live
-  tunnel test has not run.
+  planned offline, except for the live tunnel test, which passed on 2026-12-31 with a container
+  as the host. Nothing has been applied to Proxmox VE, Hetzner Cloud or R2 yet.
 - `local` runs a stand-in game server build (`tests/fake-artifact/`), on containers rather than
   machines. Ubuntu 24.04 is tested per role with Molecule only; arm64 is not tested.
 - Prometheus evaluates alerts but nothing delivers them yet (no Alertmanager, no Grafana).

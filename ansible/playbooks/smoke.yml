@@ -63,11 +63,14 @@
       delay: 3
 
     - name: /info.json names the configured build
+      vars:
+        # The real server sends no JSON content type, so the uri module does not parse the answer.
+        smoke_server: "{{ (smoke_info.content | from_json).server | default('no server string') }}"
       ansible.builtin.assert:
         that:
-          - smoke_info.json.server is search('\\b' ~ fxserver_build ~ '\\b')
+          - smoke_server is search('\\b' ~ fxserver_build ~ '\\b')
         fail_msg: >-
-          /info.json reports {{ smoke_info.json.server | default('no server string') }}, not build
+          /info.json reports {{ smoke_server }}, not build
           {{ fxserver_build }}.
         quiet: true
       when: fxserver_build is defined

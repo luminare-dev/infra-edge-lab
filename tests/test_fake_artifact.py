@@ -78,7 +78,7 @@ class FakeBuild:
 
     def start(self, *args: str, env: dict[str, str] | None = None) -> subprocess.Popen:
         return subprocess.Popen(["bash", str(self.unpacked / "run.sh"), *args], cwd=self.server_data,
-                                env={**os.environ, **(env or {})}, stdout=subprocess.PIPE,
+                                env={**os.environ, **(env or {})}, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT, text=True)
 
 

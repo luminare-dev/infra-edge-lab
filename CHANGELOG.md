@@ -8,6 +8,18 @@ the Conventional Commit titles of the merged pull requests; do not edit entries 
 <!-- release-please inserts each new release above the first line that starts with "## ["
      (or "## " and a digit). Keep the "Origin" entry below as the last entry of this file. -->
 
+## [0.2.0](https://github.com/luminare-dev/infra-edge-lab/compare/v0.1.0...v0.2.0) (2027-01-02)
+
+
+### Added
+
+* **ansible:** use gameserver v0.3.0 ([#63](https://github.com/luminare-dev/infra-edge-lab/issues/63)) ([d85e620](https://github.com/luminare-dev/infra-edge-lab/commit/d85e62036c4b5c2dad7046657054767487cf203b))
+
+
+### Fixed
+
+* **ansible:** use gameserver v0.2.2 and infra_edge v0.2.2 ([#61](https://github.com/luminare-dev/infra-edge-lab/issues/61)) ([32a6af1](https://github.com/luminare-dev/infra-edge-lab/commit/32a6af127146c418643634afdcb84da4accad543))
+
 ## 0.1.0 (2026-10-23)
 
 

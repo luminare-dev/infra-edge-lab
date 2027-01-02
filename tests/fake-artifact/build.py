@@ -6,6 +6,7 @@ The archive has the layout of a real Linux server build, with a test double insi
     run.sh                                    starts the fake server (fake_fxserver.py)
     alpine/opt/cfx-server/fake_fxserver.py    the fake server (copied from this folder)
     alpine/opt/cfx-server/build               the build number, e.g. 35245
+    alpine/opt/cfx-server/FXServer            a text file with the version string of the build
     alpine/opt/cfx-server/FAKE-ARTIFACT.txt   says what this is
 
 With --broken, run.sh exits with status 1 instead (a build that never starts), which the
@@ -52,6 +53,8 @@ def members(build: int, broken: bool) -> list[tuple[str, bytes, int]]:
         ("run.sh", launcher.encode("utf-8"), 0o755),
         ("alpine/opt/cfx-server/fake_fxserver.py", (HERE / "fake_fxserver.py").read_bytes(), 0o644),
         ("alpine/opt/cfx-server/build", f"{build}\n".encode("utf-8"), 0o644),
+        # The real program has this string inside; the role checks it after the download.
+        ("alpine/opt/cfx-server/FXServer", f"v1.0.0.{build} linux\n".encode("utf-8"), 0o644),
         ("alpine/opt/cfx-server/FAKE-ARTIFACT.txt",
          NOTE.format(build=build, broken=" (broken on purpose)" if broken else "").encode("utf-8"), 0o644),
     ]

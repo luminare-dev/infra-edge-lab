@@ -69,7 +69,7 @@ Modules: [tofu/modules](tofu/modules) (each has a README). Environments:
 | Python (tests and checks) | 3.12, 3.13 | 3.12, 3.13 |
 | Managed hosts | Debian 13, Ubuntu 24.04 (x86_64) | Debian 13, Ubuntu 24.04 |
 | `luminare.infra_edge` | `v0.2.2` | the tag pinned in `ansible/requirements.yml` |
-| `luminare.gameserver` | `v0.2.2` | the tag pinned in `ansible/requirements.yml` |
+| `luminare.gameserver` | `v0.3.0` | the tag pinned in `ansible/requirements.yml` |
 | go-task | 3.54.0 | 3.54.0 |
 | OpenTofu | 1.13.1 | 1.13.1 (`required_version = ">= 1.11.0"`) |
 | Docker Engine | 29.2.1 | versions that run privileged containers in the host cgroup namespace |

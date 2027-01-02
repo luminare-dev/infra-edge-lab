@@ -17,7 +17,7 @@ collections:
   - name: luminare.gameserver
     type: git
     source: https://github.com/luminare-dev/ansible-collection-gameserver.git
-    version: v0.2.2
+    version: v0.3.0
   # The docker modules of the monitoring role (Uptime Kuma container).
   - name: community.docker
     version: 5.4.0

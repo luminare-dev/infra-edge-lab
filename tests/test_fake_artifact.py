@@ -138,6 +138,9 @@ class FakeServerTest(unittest.TestCase):
             run_sh = tar.getmember("run.sh")
         self.assertIn("alpine/opt/cfx-server/fake_fxserver.py", names)
         self.assertEqual(run_sh.mode & 0o777, 0o755)
+        # The fxserver role looks for the build number in the server program.
+        self.assertEqual((self.build.unpacked / "alpine/opt/cfx-server/FXServer").read_text(encoding="utf-8"),
+                         f"v1.0.0.{BUILD} linux\n")
         self.assertIn("test double", (self.build.unpacked / "alpine/opt/cfx-server/FAKE-ARTIFACT.txt").read_text(
             encoding="utf-8"))
 

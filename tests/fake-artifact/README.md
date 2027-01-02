@@ -15,7 +15,7 @@ standard-library HTTP server. It is neither FXServer nor txAdmin and contains no
 
 Both files are copies, unchanged, of `tests/fake-artifact/` of
 [luminare-dev/ansible-collection-gameserver](https://github.com/luminare-dev/ansible-collection-gameserver),
-taken from its release v0.2.2 (the collection's own tests describe their
+taken from its release v0.3.0 (the collection's own tests describe their
 behaviour in full). That collection builds the release tarball without them, so this repository
 keeps its own copy. Their texts still name that collection's Molecule scenarios as their user.
 To take a newer version, copy both files from the collection's release tag, run
